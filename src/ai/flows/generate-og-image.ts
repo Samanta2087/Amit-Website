@@ -41,19 +41,19 @@ export async function generateOgImage(input: GenerateOgImageInput): Promise<Gene
 const generateOgImagePrompt = ai.definePrompt({
   name: 'generateOgImagePrompt',
   input: {schema: GenerateOgImageInputSchema},
-  output: {schema: GenerateOgImageOutputSchema},
+  // output: {schema: GenerateOgImageOutputSchema}, // Output schema is not needed here as we manually construct the output
   prompt: `You are an image generation expert specializing in creating eye-catching Open Graph images for social media. Based on the content details and user context, create a visually appealing image that will maximize click-through rates.
 
 Content Title: {{{title}}}
 Content Description: {{{description}}}
 Content Author: {{{author}}}
 Content Topic: {{{topic}}}
+{{#if userContext}}
 User Context: {{{userContext}}}
+{{/if}}
 
 Generate an image that highlights the most important aspects of the content. Use vibrant colors and engaging visuals to attract attention.
-Consider the user's context when deciding which elements to emphasize. For example, if the user is known to be interested in a specific aspect of the topic, highlight that aspect in the image.
-
-Output should be a URL as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'.`, // Enforce data URI format in the prompt
+Consider the user's context when deciding which elements to emphasize. For example, if the user is known to be interested in a specific aspect of the topic, highlight that aspect in the image.`,
   config: {
     safetySettings: [
       {
@@ -83,17 +83,19 @@ const generateOgImageFlow = ai.defineFlow(
     outputSchema: GenerateOgImageOutputSchema,
   },
   async input => {
+    const { text: promptText } = await generateOgImagePrompt(input);
     const {media} = await ai.generate({
       model: 'googleai/gemini-2.0-flash-preview-image-generation',
-      prompt: [
-        {
-          text: `Generate an engaging Open Graph image for social media sharing, emphasizing the title: ${input.title}, description: ${input.description}, author: ${input.author}, and topic: ${input.topic}. Contextualize based on user context: ${input.userContext}.`,
-        },
-      ],
+      prompt: promptText,
       config: {
         responseModalities: ['TEXT', 'IMAGE'],
       },
     });
-    return {imageUrl: media!.url};
+    
+    if (!media?.url) {
+      throw new Error('Image generation failed to return a valid media URL.');
+    }
+
+    return {imageUrl: media.url};
   }
 );
