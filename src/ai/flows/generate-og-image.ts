@@ -64,7 +64,7 @@ Consider the user's context when deciding which elements to emphasize. For examp
 
     const {media} = await ai.generate({
       model: 'googleai/gemini-2.0-flash-preview-image-generation',
-      prompt: promptText,
+      prompt: promptText.prompt,
       config: {
         responseModalities: ['TEXT', 'IMAGE'],
          safetySettings: [
