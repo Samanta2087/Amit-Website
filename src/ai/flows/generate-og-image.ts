@@ -65,6 +65,10 @@ const generateOgImageFlow = ai.defineFlow(
         input
     });
     
+    if (!prompt) {
+      throw new Error('Prompt rendering failed.');
+    }
+    
     const {media} = await ai.generate({
       model: 'googleai/gemini-2.0-flash-preview-image-generation',
       prompt: prompt,
