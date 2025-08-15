@@ -28,7 +28,7 @@ const GenerateOgImageOutputSchema = z.object({
   imageUrl: z
     .string()
     .describe(
-      "The URL of the generated OG image, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+      "The URL of the generated OG image, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'"
     ),
 });
 
