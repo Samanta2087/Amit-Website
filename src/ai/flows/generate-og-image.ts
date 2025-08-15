@@ -38,20 +38,6 @@ export async function generateOgImage(input: GenerateOgImageInput): Promise<Gene
   return generateOgImageFlow(input);
 }
 
-const promptTemplate = `You are an image generation expert specializing in creating eye-catching Open Graph images for social media. Based on the content details and user context, create a visually appealing image that will maximize click-through rates.
-
-Content Title: {{title}}
-Content Description: {{description}}
-Content Author: {{author}}
-Content Topic: {{topic}}
-{{#if userContext}}
-User Context: {{userContext}}
-{{/if}}
-
-Generate an image that highlights the most important aspects of the content. Use vibrant colors and engaging visuals to attract attention.
-Consider the user's context when deciding which elements to emphasize. For example, if the user is known to be interested in a specific aspect of the topic, highlight that aspect in the image.`;
-
-
 const generateOgImageFlow = ai.defineFlow(
   {
     name: 'generateOgImageFlow',
@@ -60,16 +46,12 @@ const generateOgImageFlow = ai.defineFlow(
   },
   async (input) => {
     
-    const {output: prompt} = await ai.render({
-        prompt: promptTemplate,
-        input,
-        model: 'googleai/gemini-2.0-flash',
-    });
-    
-    if (!prompt) {
-      throw new Error('Prompt rendering failed.');
-    }
-    
+    const prompt = `An eye-catching Open Graph image for a social media post.
+Content Title: ${input.title}
+Topic: ${input.topic}
+Author: ${input.author}
+Use vibrant colors and engaging visuals to attract attention.`;
+
     const {media} = await ai.generate({
       model: 'googleai/gemini-2.0-flash-preview-image-generation',
       prompt: prompt,
