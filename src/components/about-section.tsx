@@ -87,12 +87,11 @@ const AboutSection = () => {
           >
             <div className="relative w-64 h-64 md:w-80 md:h-80 mx-auto">
               <Image
-                src="https://placehold.co/400x400.png"
-                alt="Profile photo"
+                src="https://i.postimg.cc/Pxmw7GfQ/amitbharti027-20250815-0001.jpg"
+                alt="Profile photo of Amit Bharti"
                 layout="fill"
                 objectFit="cover"
                 className="rounded-full shadow-2xl border-4 border-primary"
-                data-ai-hint="portrait person"
               />
             </div>
           </motion.div>
