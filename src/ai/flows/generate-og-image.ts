@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -38,6 +39,18 @@ export async function generateOgImage(input: GenerateOgImageInput): Promise<Gene
   return generateOgImageFlow(input);
 }
 
+const ogImagePrompt = ai.definePrompt({
+  name: 'ogImagePrompt',
+  input: { schema: GenerateOgImageInputSchema },
+  prompt: `An eye-catching Open Graph image for a social media post.
+Content Title: {{title}}
+Topic: {{topic}}
+Author: {{author}}
+Description: {{description}}
+Use vibrant colors and engaging visuals to attract attention.`,
+});
+
+
 const generateOgImageFlow = ai.defineFlow(
   {
     name: 'generateOgImageFlow',
@@ -45,16 +58,11 @@ const generateOgImageFlow = ai.defineFlow(
     outputSchema: GenerateOgImageOutputSchema,
   },
   async (input) => {
-    
-    const prompt = `An eye-catching Open Graph image for a social media post.
-Content Title: ${input.title}
-Topic: ${input.topic}
-Author: ${input.author}
-Use vibrant colors and engaging visuals to attract attention.`;
+    const renderedPrompt = await ogImagePrompt.render({input});
 
     const {media} = await ai.generate({
       model: 'googleai/gemini-2.0-flash-preview-image-generation',
-      prompt: prompt,
+      prompt: renderedPrompt.prompt,
       config: {
         responseModalities: ['TEXT', 'IMAGE'],
       },
