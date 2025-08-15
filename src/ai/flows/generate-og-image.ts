@@ -45,16 +45,22 @@ const generateOgImageFlow = ai.defineFlow(
     outputSchema: GenerateOgImageOutputSchema,
   },
   async input => {
-    const promptText = `You are an image generation expert specializing in creating eye-catching Open Graph images for social media. Based on the content details and user context, create a visually appealing image that will maximize click-through rates.
+    const prompt = ai.definePrompt({
+        name: 'generateOgImagePrompt',
+        input: { schema: GenerateOgImageInputSchema },
+        prompt: `You are an image generation expert specializing in creating eye-catching Open Graph images for social media. Based on the content details and user context, create a visually appealing image that will maximize click-through rates.
 
-Content Title: ${input.title}
-Content Description: ${input.description}
-Content Author: ${input.author}
-Content Topic: ${input.topic}
-${input.userContext ? `User Context: ${input.userContext}` : ''}
+Content Title: {{{title}}}
+Content Description: {{{description}}}
+Content Author: {{{author}}}
+Content Topic: {{{topic}}}
+{{#if userContext}}User Context: {{{userContext}}}{{/if}}
 
 Generate an image that highlights the most important aspects of the content. Use vibrant colors and engaging visuals to attract attention.
-Consider the user's context when deciding which elements to emphasize. For example, if the user is known to be interested in a specific aspect of the topic, highlight that aspect in the image.`;
+Consider the user's context when deciding which elements to emphasize. For example, if the user is known to be interested in a specific aspect of the topic, highlight that aspect in the image.`
+    });
+    
+    const promptText = await prompt.render(input);
 
     const {media} = await ai.generate({
       model: 'googleai/gemini-2.0-flash-preview-image-generation',
