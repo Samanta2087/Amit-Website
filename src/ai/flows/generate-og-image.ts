@@ -60,7 +60,7 @@ Generate an image that highlights the most important aspects of the content. Use
 Consider the user's context when deciding which elements to emphasize. For example, if the user is known to be interested in a specific aspect of the topic, highlight that aspect in the image.`
     });
     
-    const promptText = await prompt.render(input);
+    const promptText = await prompt.render({input});
 
     const {media} = await ai.generate({
       model: 'googleai/gemini-2.0-flash-preview-image-generation',
