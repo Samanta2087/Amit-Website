@@ -28,7 +28,7 @@ const GenerateOgImageOutputSchema = z.object({
   imageUrl: z
     .string()
     .describe(
-      'The URL of the generated OG image, as a data URI that must include a MIME type and use Base64 encoding. Expected format: \'data:<mimetype>;base64,<encoded_data>\'.' // Ensure this matches expected data URI format
+      "The URL of the generated OG image, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
     ),
 });
 
@@ -38,17 +38,10 @@ export async function generateOgImage(input: GenerateOgImageInput): Promise<Gene
   return generateOgImageFlow(input);
 }
 
-const generateOgImageFlow = ai.defineFlow(
-  {
-    name: 'generateOgImageFlow',
-    inputSchema: GenerateOgImageInputSchema,
-    outputSchema: GenerateOgImageOutputSchema,
-  },
-  async input => {
-    const prompt = ai.definePrompt({
-        name: 'generateOgImagePrompt',
-        input: { schema: GenerateOgImageInputSchema },
-        prompt: `You are an image generation expert specializing in creating eye-catching Open Graph images for social media. Based on the content details and user context, create a visually appealing image that will maximize click-through rates.
+const generateOgImagePrompt = ai.definePrompt({
+    name: 'generateOgImagePrompt',
+    input: { schema: GenerateOgImageInputSchema },
+    prompt: `You are an image generation expert specializing in creating eye-catching Open Graph images for social media. Based on the content details and user context, create a visually appealing image that will maximize click-through rates.
 
 Content Title: {{{title}}}
 Content Description: {{{description}}}
@@ -58,33 +51,22 @@ Content Topic: {{{topic}}}
 
 Generate an image that highlights the most important aspects of the content. Use vibrant colors and engaging visuals to attract attention.
 Consider the user's context when deciding which elements to emphasize. For example, if the user is known to be interested in a specific aspect of the topic, highlight that aspect in the image.`
-    });
-    
-    const promptText = await prompt.render({input});
+});
+
+const generateOgImageFlow = ai.defineFlow(
+  {
+    name: 'generateOgImageFlow',
+    inputSchema: GenerateOgImageInputSchema,
+    outputSchema: GenerateOgImageOutputSchema,
+  },
+  async input => {
+    const {prompt} = await generateOgImagePrompt.render({input});
 
     const {media} = await ai.generate({
       model: 'googleai/gemini-2.0-flash-preview-image-generation',
-      prompt: promptText.prompt,
+      prompt: prompt,
       config: {
         responseModalities: ['TEXT', 'IMAGE'],
-         safetySettings: [
-          {
-            category: 'HARM_CATEGORY_HATE_SPEECH',
-            threshold: 'BLOCK_ONLY_HIGH',
-          },
-          {
-            category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
-            threshold: 'BLOCK_NONE',
-          },
-          {
-            category: 'HARM_CATEGORY_HARASSMENT',
-            threshold: 'BLOCK_MEDIUM_AND_ABOVE',
-          },
-          {
-            category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
-            threshold: 'BLOCK_LOW_AND_ABOVE',
-          },
-        ],
       },
     });
     
