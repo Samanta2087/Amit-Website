@@ -39,7 +39,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-20">
           <a href="#home" className="flex items-center gap-2 text-2xl font-bold text-primary">
             <Youtube className="w-8 h-8" />
-            <span className="text-foreground">Bharti<span className="text-primary">3D</span></span>
+            <span className="text-foreground">AMIT <span className="text-primary">BHARTI</span></span>
           </a>
           <nav className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (

@@ -9,7 +9,7 @@ import Footer from '@/components/footer';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: 'Bharti3D - Immersive Learning',
+  title: 'AMIT BHARTI - Immersive Learning',
   description: 'An immersive 3D experience for learning and exploration.',
 };
 

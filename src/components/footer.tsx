@@ -11,7 +11,7 @@ const Footer = () => {
           <div className="md:col-span-1">
             <a href="#home" className="flex items-center gap-2 text-2xl font-bold text-primary">
               <Youtube className="w-8 h-8 text-white" />
-              <span className="text-white">Bharti<span className="text-primary">3D</span></span>
+              <span className="text-white">AMIT <span className="text-primary">BHARTI</span></span>
             </a>
             <p className="mt-4 max-w-xs">
               Revolutionizing education through immersive 3D experiences.
@@ -36,7 +36,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="mt-12 pt-8 border-t border-gray-700 text-center text-gray-400">
-          <p>&copy; {currentYear} Bharti3D. All Rights Reserved.</p>
+          <p>&copy; {currentYear} AMIT BHARTI. All Rights Reserved.</p>
         </div>
       </div>
     </footer>

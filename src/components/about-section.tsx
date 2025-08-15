@@ -10,7 +10,7 @@ const timelineEvents = [
     icon: <Rocket className="h-6 w-6 text-primary" />,
     date: '2022 - Q1',
     title: 'Project Inception',
-    description: 'The idea for Bharti3D was born, aiming to revolutionize online education with immersive 3D content.',
+    description: 'The idea for AMIT BHARTI was born, aiming to revolutionize online education with immersive 3D content.',
   },
   {
     icon: <BookOpen className="h-6 w-6 text-primary" />,

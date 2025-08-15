@@ -7,9 +7,9 @@ import type { Metadata } from 'next';
 
 export async function generateMetadata(): Promise<Metadata> {
   const ogImageParams: GenerateOgImageInput = {
-    title: 'Bharti3D - Immersive Learning',
+    title: 'AMIT BHARTI - Immersive Learning',
     description: 'Explore the future of education with our interactive 3D video hub. Dive into a world of knowledge.',
-    author: 'Bharti3D Team',
+    author: 'AMIT BHARTI Team',
     topic: '3D Web Development, Online Education, Three.js',
     userContext: 'A potential student or tech enthusiast interested in cutting-edge web experiences.',
   };
@@ -33,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: 'Bharti3D OG Image',
+          alt: 'AMIT BHARTI OG Image',
         },
       ],
       locale: 'en_US',

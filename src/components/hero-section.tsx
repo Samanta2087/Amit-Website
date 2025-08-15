@@ -114,7 +114,7 @@ const HeroSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          Welcome to <span className="text-primary">Bharti3D</span>
+          Welcome to <span className="text-primary">AMIT BHARTI</span>
         </motion.h1>
         <motion.p
           className="text-lg md:text-xl lg:text-2xl max-w-3xl mx-auto"
