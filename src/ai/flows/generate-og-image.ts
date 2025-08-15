@@ -59,10 +59,11 @@ const generateOgImageFlow = ai.defineFlow(
     outputSchema: GenerateOgImageOutputSchema,
   },
   async (input) => {
-
+    
     const {output: prompt} = await ai.render({
         prompt: promptTemplate,
-        input
+        input,
+        model: 'googleai/gemini-2.0-flash',
     });
     
     if (!prompt) {
